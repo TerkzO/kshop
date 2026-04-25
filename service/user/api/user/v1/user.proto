@@ -6,11 +6,11 @@ import "google/protobuf/empty.proto";
 
 service User {
 	rpc GetUserList(PageInfoRequest) returns (UserListReply){}; // 用户列表
-        rpc GetUserByMobile(MobileRequest) returns (UserInfoReply){}; // 通过mobile查询用户
-        rpc GetUserById(IdRequest) returns (UserInfoReply){} // 通过Id查询用户
+  rpc GetUserByMobile(MobileRequest) returns (UserInfoReply){}; // 通过mobile查询用户
+  rpc GetUserById(IdRequest) returns (UserInfoReply){} // 通过Id查询用户
 	rpc CreateUser(CreateUserRequest) returns (UserInfoReply){}; // 创建用户
 	rpc UpdateUser(UpdateUserRequest) returns (google.protobuf.Empty){}; // 更新用户信息
-        rpc CheckPassword(PasswordCheckRequest) returns (CheckReply){}; // 检查用户密码
+  rpc CheckPassword(PasswordCheckRequest) returns (CheckReply){}; // 检查用户密码
 }
 
 /*
@@ -79,7 +79,6 @@ message IdRequest {
 /*
   function CheckPassword struct
 */
-
 // 检查用户密码
 message PasswordCheckRequest {
   string password = 1;

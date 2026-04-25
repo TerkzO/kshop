@@ -1,0 +1,90 @@
+syntax = "proto3";
+package user.v1;
+option go_package = "user/api/user/v1;v1";
+
+import "google/protobuf/empty.proto";
+
+service User {
+	rpc GetUserList(PageInfoRequest) returns (UserListReply){}; // 用户列表
+  rpc GetUserByMobile(MobileRequest) returns (UserInfoReply){}; // 通过mobile查询用户
+  rpc GetUserById(IdRequest) returns (UserInfoReply){} // 通过Id查询用户
+	rpc CreateUser(CreateUserRequest) returns (UserInfoReply){}; // 创建用户
+	rpc UpdateUser(UpdateUserRequest) returns (google.protobuf.Empty){}; // 更新用户信息
+  rpc CheckPassword(PasswordCheckRequest) returns (CheckReply){}; // 检查用户密码
+}
+
+/*
+  function CreateUser struct
+*/
+
+// 创建用户
+message CreateUserRequest {
+  string nickName = 1;
+  string password = 2;
+  string mobile = 3;
+}
+
+// 用户信息
+message UserInfoReply {
+  int64 id = 1;
+  string password = 2;
+  string mobile = 3;
+  string nickName = 4;
+  uint64 birthday = 5;
+  string gender = 6;
+  int32 role = 7;
+}
+
+/*
+  function UpdateUser struct
+*/
+
+message UpdateUserRequest {
+  int64 id = 1;
+  string nickName = 2;
+  string gender = 3;
+  uint64 birthday = 4;
+}
+
+/*
+   function GetUserList struct
+*/
+
+// 分页
+message PageInfoRequest {
+  uint32 pn = 1;
+  uint32 pSize = 2;
+}
+
+// 返回用户列表
+message UserListReply {
+  int32 total = 1;
+  repeated UserInfoReply data = 2;
+}
+
+/*
+  function GetUserByMobile struct
+*/
+message MobileRequest {
+  string mobile = 1;
+}
+
+/*
+  function GetUserById struct
+*/
+message IdRequest {
+  int64 id = 1;
+}
+
+/*
+  function CheckPassword struct
+*/
+// 检查用户密码
+message PasswordCheckRequest {
+  string password = 1;
+  string encryptedPassword = 2;
+}
+
+message CheckReply {
+  bool success = 1;
+}

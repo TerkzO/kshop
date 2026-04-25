@@ -55,6 +55,9 @@ generate:
 	go generate ./...
 	go mod tidy
 
+wire:
+	cd cmd/user/ && wire
+
 .PHONY: all
 # generate all
 all:
